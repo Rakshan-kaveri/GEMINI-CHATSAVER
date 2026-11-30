@@ -1,0 +1,25 @@
+#bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 20px; margin: 0 0 24px;
+  background: #f0f4f9; color: #1f1f1f; border-bottom: 1px solid #dde3ea;
+  font: 14px/1.4 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+[data-theme=dark] #bar { background: #1e1f20; color: #e3e3e3; border-color: #3c4043; }
+#status { flex: 1; }
+#toolbar { display: inline-flex; gap: 8px; }
+#bar button {
+  height: 36px; padding: 0 18px; border: 0; border-radius: 18px; cursor: pointer;
+  font: 500 14px "Google Sans", system-ui, sans-serif;
+}
+#bar .tonal { background: #0b57d0; color: #fff; }
+#bar .text { background: transparent; color: #0b57d0; }
+[data-theme=dark] #bar .tonal { background: #a8c7fa; color: #062e6f; }
+[data-theme=dark] #bar .text { color: #a8c7fa; }
+body.mode-pdf #content { padding: 0 24px 48px; max-width: 900px; margin: 0 auto; }
+body.mode-png #content { display: flex; justify-content: center; padding-bottom: 48px; }
+body.mode-png .doc { box-shadow: 0 1px 6px rgba(0,0,0,.18); border-radius: 12px; }
+@media print {
+  .no-print { display: none !important; }
+  body.mode-pdf #content { padding: 0; max-width: none; }
+}

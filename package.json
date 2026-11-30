@@ -1,0 +1,14 @@
+{
+  "name": "gemini-chatsaver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatSaver for Gemini: save Google Gemini chats as PDF, Markdown, HTML, Text, JSON or PNG.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "zip": "cd extension && zip -r ../gemini-chatsaver.zip . -x '.*'"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

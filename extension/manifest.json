@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "ChatSaver for Gemini - Save chats as PDF, Markdown & more",
+  "short_name": "ChatSaver Gemini",
+  "version": "1.0.0",
+  "description": "Save Google Gemini chats as PDF, Markdown, HTML, Text, JSON or PNG. Pick the messages you want. Unlimited, free, open source.",
+  "homepage_url": "https://github.com/Rakshan-kaveri/GEMINI-CHATSAVER",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.googleusercontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": [
+        "vendor/jszip.min.js",
+        "src/core.js",
+        "src/extract.js",
+        "src/convert.js",
+        "src/exporters.js",
+        "src/ui.js"
+      ],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

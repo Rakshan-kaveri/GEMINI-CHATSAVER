@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="36" height="36" />
+    <div>
+      <h1>ChatSaver</h1>
+      <p>Gemini to PDF, Markdown &amp; more</p>
+    </div>
+    <span class="badge">FREE</span>
+  </header>
+  <main id="on-chat" hidden>
+    <button id="select" class="primary">
+      <svg viewBox="0 -960 960 960"><path d="M222-255 140-337q-11-11-11-28t11-28q11-11 28-11t28 11l54 54 141-141q11-11 28-11t28 11q11 11 11 28t-11 28L278-255q-12 12-28 12t-28-12Zm0-320-82-82q-11-11-11-28t11-28q11-11 28-11t28 11l54 54 141-141q11-11 28-11t28 11q11 11 11 28t-11 28L278-575q-12 12-28 12t-28-12Zm338 335q-17 0-28.5-11.5T520-280q0-17 11.5-28.5T560-320h240q17 0 28.5 11.5T840-280q0 17-11.5 28.5T800-240H560Zm0-320q-17 0-28.5-11.5T520-600q0-17 11.5-28.5T560-640h240q17 0 28.5 11.5T840-600q0 17-11.5 28.5T800-560H560Z"/></svg>
+      Select messages &amp; export
+    </button>
+    <button data-cmd="quick-pdf">
+      <svg viewBox="0 -960 960 960"><path d="M240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h287q16 0 30.5 6t25.5 17l194 194q11 11 17 25.5t6 30.5v447q0 33-23.5 56.5T720-80H240Zm280-560q0 17 11.5 28.5T560-600h160L520-800v160Z"/></svg>
+      Save whole chat as PDF
+    </button>
+    <div class="row">
+      <button data-cmd="markdown" class="small">Markdown</button>
+      <button data-cmd="html" class="small">HTML</button>
+      <button data-cmd="png" class="small">PNG</button>
+      <button data-cmd="settings" class="small" title="Export settings" aria-label="Export settings">⚙</button>
+    </div>
+    <p class="hint">Or use the Export button in Gemini’s top bar</p>
+  </main>
+  <main id="off-chat" hidden>
+    <p>Open a conversation on Gemini to export it.</p>
+    <button id="open" class="primary">Open Gemini</button>
+  </main>
+  <footer>Unlimited · Open source · <a href="https://github.com/Rakshan-kaveri/GEMINI-CHATSAVER" target="_blank">GitHub</a></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
