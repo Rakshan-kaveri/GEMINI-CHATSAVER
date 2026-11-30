@@ -354,7 +354,73 @@
     return w * h > 400_000 ? c.toDataURL('image/jpeg', 0.92) : c.toDataURL('image/png')
   }
 
-  /** Data URL for a page image (blob: via canvas, Google CDN via the background worker). */
+  function blobToData(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader()
+      r.onload = () => resolve(r.result)
+      r.onerror = () => reject(r.error)
+      r.readAsDataURL(blob)
+    })
+  }
+
+  /** Full-size variant of a Google image URL (uploads are shown as 512px previews). */
+  function fullSize(src) {
+    try {
+      const u = new URL(src)
+      if (!u.hostname.endsWith('googleusercontent.com')) return null
+      if (/=[swh]\d+[^/]*$/.test(u.pathname)) return src.replace(/=[swh]\d+[^/]*$/, '=s0')
+      return `${src}=s0`
+    }
+    catch { return null }
+  }
+
+  /**
+   * Load a URL as a normal page image. For Google's /gg/ links this makes the
+   * redirect happen in a way Google accepts, so the background worker can see
+   * the final URL and download it.
+   */
+  function primeImage(url) {
+    return new Promise((resolve) => {
+      const img = new Image()
+      const done = ok => { clearTimeout(timer); resolve(ok) }
+      const timer = setTimeout(() => done(false), 10000)
+      img.onload = () => done(true)
+      img.onerror = () => done(false)
+      img.src = url
+    })
+  }
+
+  /** Ask the MAIN-world helper (src/page-helper.js) to draw a page image. */
+  function pageCanvas(src) {
+    return new Promise((resolve) => {
+      const id = Math.random().toString(36).slice(2)
+      const onMsg = (e) => {
+        const d = e.data
+        if (e.source !== window || !d || d.source !== 'gcs-main' || d.id !== id) return
+        window.removeEventListener('message', onMsg)
+        clearTimeout(timer)
+        resolve(d.data || null)
+      }
+      const timer = setTimeout(() => { window.removeEventListener('message', onMsg); resolve(null) }, 4000)
+      window.addEventListener('message', onMsg)
+      window.postMessage({ source: 'gcs-iso', type: 'img', id, src }, location.origin)
+    })
+  }
+
+  async function viaWorker(url) {
+    const r = await chrome.runtime.sendMessage({ type: 'gcs-fetch-image', url })
+    if (!r?.dataUrl) throw new Error(r?.error || 'worker fetch failed')
+    return r.dataUrl
+  }
+
+  GCS.imageStats = { ok: 0, failed: 0 }
+
+  /**
+   * Data URL for a page image. Tries, in order:
+   *  blob/same-origin: canvas here, then canvas in the page's own world;
+   *  Google CDN: full-size then original via fetch, then via the background worker;
+   *  finally a canvas copy of the visible image.
+   */
   GCS.imageData = async (img) => {
     let src = img.currentSrc || img.src
     if (src?.startsWith('data:')) return src
@@ -362,26 +428,37 @@
       img.scrollIntoView({ block: 'center' })
       src = await waitForSrc(img)
     }
-    if (!src) return null
+    if (!src) { GCS.imageStats.failed++; return null }
     if (src.startsWith('data:')) return src
     if (imageCache.has(src)) return imageCache.get(src)
+
+    const attempts = []
+    const local = src.startsWith('blob:') || (() => { try { return new URL(src).origin === location.origin } catch { return false } })()
+    if (local) {
+      attempts.push(['canvas', () => canvasData(img)])
+      attempts.push(['page canvas', () => pageCanvas(src)])
+    }
+    else {
+      const big = fullSize(src)
+      if (big && big !== src) attempts.push(['full size', async () => { await primeImage(big); return viaWorker(big) }])
+      attempts.push(['original', async () => { await primeImage(src); return viaWorker(src) }])
+      attempts.push(['canvas', () => canvasData(img)])
+      attempts.push(['page canvas', () => pageCanvas(src)])
+    }
+
     let data = null
-    try {
-      if (src.startsWith('blob:') || new URL(src).origin === location.origin) data = canvasData(img)
-    }
-    catch { /* tainted */ }
-    if (!data) {
+    for (const [name, run] of attempts) {
       try {
-        const r = await chrome.runtime.sendMessage({ type: 'gcs-fetch-image', url: src })
-        data = r?.dataUrl || null
+        data = await run()
+        if (data) { console.debug(`[ChatSaver] image captured via ${name}`); break }
       }
-      catch { /* worker asleep or blocked */ }
+      catch (e) { console.debug(`[ChatSaver] image ${name} failed:`, e?.message || e) }
     }
-    if (!data) {
-      try { data = canvasData(img) }
-      catch { /* tainted */ }
+    if (data) GCS.imageStats.ok++
+    else {
+      GCS.imageStats.failed++
+      console.warn('[ChatSaver] could not capture image', src.slice(0, 80))
     }
-    data = data || src
     imageCache.set(src, data)
     return data
   }

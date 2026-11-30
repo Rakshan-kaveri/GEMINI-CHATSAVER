@@ -52,7 +52,9 @@ Save the Gemini chat the user has open as a file (PDF, Markdown, HTML, Text, JSO
 ## Permission justifications
 
 - **storage**: saves the user's export settings (file-name format, PDF options, include toggles).
-- **Host permission `https://*.googleusercontent.com/*`**: Gemini serves uploaded and generated images from this Google domain. The extension downloads the images of the chat being exported so they can be embedded in the file. Without it the page's CORS rules block the images.
+- **Host permission `https://*.googleusercontent.com/*`**: Gemini serves uploaded images from this Google domain. The extension downloads the images of the chat being exported so they can be embedded in the file. Without it the page's CORS rules block the images.
+- **webRequest**: read-only. Gemini's uploaded-image links redirect once before the image; the extension reads the redirect target of those image requests (only on `*.googleusercontent.com`) so it can download the image itself. No request is blocked or changed.
+- **Host permission `https://gemini.google.com/*`**: the page the extension works on (also needed so redirect events of Gemini's image loads are visible to the extension).
 - **Content script on `https://gemini.google.com/*`**: adds the Export button and reads the open chat when the user exports.
 - **Remote code**: none. KaTeX, highlight.js, snapdom and JSZip are bundled in the package.
 

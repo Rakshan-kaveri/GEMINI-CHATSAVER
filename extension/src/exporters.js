@@ -216,7 +216,11 @@
    */
   GCS.runExport = async (format, opts = {}) => {
     await GCS.settingsReady
-    const toast = GCS.toast?.('Preparing export…', { sticky: true })
+    const toast0 = GCS.toast?.('Preparing export…', { sticky: true })
+    GCS.imageStats.ok = 0
+    GCS.imageStats.failed = 0
+    const missed = () => (GCS.imageStats.failed ? ` · ${GCS.imageStats.failed} image${GCS.imageStats.failed > 1 ? 's' : ''} couldn't be saved` : '')
+    const toast = toast0 && { ...toast0, done: m => toast0.done(m + missed()) }
     try {
       if (!opts.selection) {
         await GCS.loadAllTurns(n => toast?.update(`Loading earlier messages… (${n})`))

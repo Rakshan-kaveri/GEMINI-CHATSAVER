@@ -63,7 +63,7 @@ npm run zip       # packs extension/ into gemini-chatsaver.zip for the Chrome We
 - `src/extract.js` reads the open chat from the page (Gemini has no public chat API) and turns each reply into a clean tree: paragraphs, lists, tables, code, math (from KaTeX's `data-math`), images. Long chats are loaded fully by scrolling the history to the top first.
 - `src/convert.js` writes Markdown, plain text and the styled HTML document; `src/exporters.js` handles images, file names and downloads.
 - Gemini enforces Trusted Types, so the UI (`src/ui.js`) is built with DOM APIs only, never `innerHTML`.
-- Images: `blob:` images are captured from the page with a canvas; images on Google's CDN (`*.googleusercontent.com`) are fetched by `background.js`, which is why the extension asks for that host permission.
+- Images: generated `blob:` images are captured with a canvas (falling back to a tiny helper in the page's own world, `src/page-helper.js`). Uploaded photos are `lh3.googleusercontent.com/gg/...` links that Google only lets through as `<img>` loads, so the content script loads the full-size version as an image, `background.js` notes where Google redirects it (`webRequest`, read-only) and downloads that final `/rd-gg/...` URL. That's why the extension asks for the `webRequest` permission and access to `*.googleusercontent.com`.
 - PDF and PNG: the document is handed to `print.html`, an extension page that renders math and code with the bundled KaTeX and highlight.js, then opens Chrome's print dialog (PDF) or captures the page with snapdom (PNG). No remote code is loaded.
 
 ## Credits & license

@@ -1,6 +1,6 @@
 # ChatSaver for Gemini Privacy Policy
 
-_Last updated: 30 November 2026_
+_Last updated: 30 November 2026 (v1.0.1)_
 
 ChatSaver for Gemini is a browser extension that saves your Google Gemini chats as PDF, Markdown, HTML, Text, JSON or PNG files. This policy explains what the extension does with your data.
 
@@ -11,7 +11,7 @@ ChatSaver does **not** collect, store, sell or send your data anywhere. Everythi
 ## What the extension accesses
 
 - **The chat you have open on gemini.google.com.** When you click Export, ChatSaver reads the conversation from the Gemini page you are viewing so it can build the file you asked for. This includes the text and images in that chat.
-- **Images from your chat on Google's image servers** (`*.googleusercontent.com`). Uploaded and generated images in Gemini are served from there. The extension downloads only the images in the chat you are exporting, so it can put them inside the file.
+- **Images from your chat on Google's image servers** (`*.googleusercontent.com`). Uploaded and generated images in Gemini are served from there. The extension downloads only the images in the chat you are exporting, so it can put them inside the file. To do that it reads where Google redirects those image links (nothing is blocked, changed or recorded beyond the current browser session).
 - **Nothing else.** The extension runs only on `gemini.google.com`. It does not read other websites, your browsing history, or any other tabs.
 
 ## What is stored, and where
