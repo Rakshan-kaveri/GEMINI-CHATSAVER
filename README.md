@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **This project has moved.** ChatSaver for Gemini is now part of **[ChatSaver](https://github.com/Rakshan-kaveri/ChatSaver)**, a single extension that saves both **ChatGPT** and **Gemini** chats. Get the latest version, install steps and updates there:
+> **[⬇️ Download ChatSaver.zip](https://github.com/Rakshan-kaveri/ChatSaver/raw/main/download/ChatSaver.zip)**
+>
+> This repository is kept for reference and won't receive updates.
+
 # ChatSaver for Gemini: Gemini to PDF, Markdown & more
 
 A Chrome extension that saves your Google Gemini chats as **PDF**, Markdown, HTML, Text, JSON or PNG.
