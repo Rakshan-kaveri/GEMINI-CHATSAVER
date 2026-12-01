@@ -1,6 +1,6 @@
 > [!IMPORTANT]
-> **This project has moved.** ChatSaver for Gemini is now part of **[ChatSaver](https://github.com/Rakshan-kaveri/ChatSaver)**, a single extension that saves both **ChatGPT** and **Gemini** chats. Get the latest version, install steps and updates there:
-> **[⬇️ Download ChatSaver.zip](https://github.com/Rakshan-kaveri/ChatSaver/raw/main/download/ChatSaver.zip)**
+> **This project has moved.** ChatSaver for Gemini is now part of **[ChatBinder](https://github.com/Rakshan-kaveri/ChatBinder)**, a single extension that saves both **ChatGPT** and **Gemini** chats. Get the latest version, install steps and updates there:
+> **[⬇️ Download ChatBinder.zip](https://github.com/Rakshan-kaveri/ChatBinder/raw/main/download/ChatBinder.zip)**
 >
 > This repository is kept for reference and won't receive updates.
 
